@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Plant API</title>
+</head>
+<body>
+    <h2>Test Plant API</h2>
+    <input type="text" id="plantName" placeholder="Enter plant org_name" />
+    <button onclick="sendData()">Send</button>
+
+    <pre id="response"></pre>
+
+    <script>
+        async function sendData() {
+            const value = document.getElementById("plantName").value;
+            const responseElement = document.getElementById("response");
+
+            try {
+                const res = await fetch("http://127.0.0.1:8000/api/fetch-data/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ org_name: value })  // <-- FIXED
+                });
+
+                const data = await res.json();
+                responseElement.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                responseElement.textContent = "Error: " + err;
+            }
+        }
+    </script>
+</body>
+</html>
